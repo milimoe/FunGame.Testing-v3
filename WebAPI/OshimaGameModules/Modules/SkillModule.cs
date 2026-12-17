@@ -1,6 +1,8 @@
 ﻿using FunGame.Core.Api;
 using FunGame.Core.Entity;
 using FunGame.Core.Library.Constant;
+using Milimoe.FunGameTesting.OshimaGameModules.BlessingCards;
+using Milimoe.FunGameTesting.OshimaGameModules.BlessingCards.Cards;
 using Milimoe.FunGameTesting.OshimaGameModules.Effects.ItemEffects;
 using Milimoe.FunGameTesting.OshimaGameModules.Effects.OpenEffects;
 using Milimoe.FunGameTesting.OshimaGameModules.Items;
@@ -269,6 +271,33 @@ namespace Milimoe.FunGameTesting.OshimaGameModules
                     (long)ItemActiveID.经验书 => new 经验书技能(),
                     (long)ItemActiveID.礼包 => new 礼包技能(),
                     (long)ItemActiveID.应急装置 => new 应急装置技能(),
+                    // 祝福卡：必须注册，否则复活时 Skill.Copy() 的工厂反射构造会失败
+                    (long)BlessingCardID.大力 => new 大力(),
+                    (long)BlessingCardID.尤里卡 => new 尤里卡(),
+                    (long)BlessingCardID.暴击律动 => new 暴击律动(),
+                    (long)BlessingCardID.歌利亚之血 => new 歌利亚之血(),
+                    (long)BlessingCardID.坚定意志 => new 坚定意志(),
+                    (long)BlessingCardID.速度恶魔 => new 速度恶魔(),
+                    (long)BlessingCardID.家园卫士 => new 家园卫士(),
+                    (long)BlessingCardID.远射天资 => new 远射天资(),
+                    (long)BlessingCardID.循环往复 => new 循环往复(),
+                    (long)BlessingCardID.坚不可破 => new 坚不可破(),
+                    (long)BlessingCardID.秘术卫士 => new 秘术卫士(),
+                    (long)BlessingCardID.渴血 => new 渴血(),
+                    (long)BlessingCardID.致命打击 => new 致命打击(),
+                    (long)BlessingCardID.歼灭之锋 => new 歼灭之锋(),
+                    (long)BlessingCardID.虹吸 => new 虹吸(),
+                    (long)BlessingCardID.屹立不倒 => new 屹立不倒(),
+                    (long)BlessingCardID.自适应防护 => new 自适应防护(),
+                    (long)BlessingCardID.技能专精 => new 技能专精(),
+                    (long)BlessingCardID.事不过三 => new 事不过三(),
+                    (long)BlessingCardID.充能爆破 => new 充能爆破(),
+                    (long)BlessingCardID.余震护盾 => new 余震护盾(),
+                    (long)BlessingCardID.破甲 => new 破甲(),
+                    (long)BlessingCardID.破魔 => new 破魔(),
+                    (long)BlessingCardID.灵巧 => new 灵巧(),
+                    (long)BlessingCardID.终极唤醒 => new 终极唤醒(),
+                    (long)BlessingCardID.俯冲爆炸 => new 俯冲爆炸(),
                     _ => null
                 };
             };

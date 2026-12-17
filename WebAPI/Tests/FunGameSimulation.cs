@@ -8,6 +8,7 @@ using FunGame.Core.Library.Constant;
 using FunGame.Core.Model.EffectContext;
 using FunGame.Core.Model.Framework;
 using FunGame.Core.Model.Queue;
+using Milimoe.FunGameTesting.OshimaGameModules.BlessingCards;
 using Milimoe.FunGameTesting.OshimaGameModules.Effects.OpenEffects;
 using Milimoe.FunGameTesting.OshimaGameModules.Skills;
 using Milimoe.FunGameTesting.Others;
@@ -63,6 +64,7 @@ namespace Milimoe.FunGameTesting.Tests
             int maxRespawnTimesMix = options.MaxRespawnTimesMix;
             bool useStore = options.UseStore;
             bool hasMap = options.HasMap;
+            bool enableBlessing = options.EnableBlessingCard;
             bool isDebug = options.IsDebug;
 
             try
@@ -328,6 +330,10 @@ namespace Milimoe.FunGameTesting.Tests
                     actionQueue.InitRoundRewards(effects, options.BindToCharacter, id => roundRewards[(EffectID)id]);
 
                     int i = 1;
+
+                    // 祝福卡：每个角色已使用的抽卡次数（上限 BlessingDraft.每人上限）
+                    Dictionary<Guid, int> blessingDraws = [];
+
                     while (i < maxRound)
                     {
                         if (i != 1)
@@ -371,6 +377,31 @@ namespace Milimoe.FunGameTesting.Tests
                         // 处理回合
                         if (characterToAct != null)
                         {
+                            // 祝福卡抽卡机会：第 1/50/100/150 回合，每人最多 4 次。
+                            // 放在 i++ 之前，保证回合号与 "=== Round N ===" 完全一致；
+                            // 只在该回合真的有角色行动时发放，避免空转迭代重复触发。
+                            if (enableBlessing && BlessingDraft.ShouldDraft(i))
+                            {
+                                foreach (Character c in characters)
+                                {
+                                    blessingDraws.TryGetValue(c.Guid, out int used);
+                                    if (used >= BlessingDraft.每人上限) continue;
+
+                                    // 抽卡与选卡一律使用队列随机源，保证同 seed 整局可复现
+                                    List<BlessingCardDefinition> choices = BlessingDraft.抽取候选(actionQueue.Random, hasMap);
+                                    BlessingCardDefinition picked = BlessingDraft.AI选择(c, choices, actionQueue.Random);
+                                    Skill? card = BlessingDraft.发放(c, actionQueue, picked);
+
+                                    blessingDraws[c.Guid] = used + 1;
+                                    string text = card == null
+                                        ? $"[ {c} ] 第 {i} 回合祝福卡抽卡（{used + 1}/{BlessingDraft.每人上限}）：【{picked.Name}】已满层，跳过。"
+                                        : $"[ {c} ] 第 {i} 回合祝福卡抽卡（{used + 1}/{BlessingDraft.每人上限}）：三选一 → 【{picked.Name}】（{picked.Rarity}）。";
+                                    WriteLine(text);
+                                    actionQueue.LastRound.OtherMessages.Add(text);
+                                }
+                                WriteLine("");
+                            }
+
                             WriteLine($"=== Round {i++} [ Time: {totalTime} ] ===");
                             WriteLine("现在是 [ " + characterToAct + (tgq != null ? "（" + (tgq.GetTeam(characterToAct)?.Name ?? "") + "）" : "") + " ] 的回合！");
 

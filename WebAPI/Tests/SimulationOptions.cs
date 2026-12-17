@@ -29,6 +29,13 @@ namespace Milimoe.FunGameTesting.Tests
         /// <summary>是否加载地图</summary>
         public bool HasMap { get; set; }
 
+        /// <summary>
+        /// 是否启用局内祝福卡抽卡（默认 <c>true</c>）。<para/>
+        /// 抽卡机会在第 1/50/100/150 回合发放，每人最多 4 次；设为 false 可关闭以做 A/B 对照。
+        /// 地图专属卡由卡池按 <see cref="HasMap"/> 自动过滤。
+        /// </summary>
+        public bool EnableBlessingCard { get; set; }
+
         /// <summary>调试模式（输出更多运行细节）</summary>
         public bool IsDebug { get; set; }
 
@@ -92,6 +99,8 @@ namespace Milimoe.FunGameTesting.Tests
             EnablePeriodicDrop = true;
             // 角色绑定的回合奖励默认启用：否则命运系技能与强运全部静默失效
             BindToCharacter = true;
+            // 祝福卡默认启用；需要恢复旧行为时显式设为 false
+            EnableBlessingCard = true;
         }
     }
 }
