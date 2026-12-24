@@ -1,6 +1,8 @@
-﻿using FunGame.Core.Entity;
+﻿using System.Text;
+using FunGame.Core.Entity;
 using Milimoe.FunGameTesting.OshimaGameModules;
 using Milimoe.FunGameTesting.OshimaGameModules.Characters;
+using Milimoe.FunGameTesting.OshimaGameModules.Regions;
 using Milimoe.FunGameTesting.Tests;
 
 CharacterModule characterModule = new();
@@ -46,33 +48,51 @@ Console.WriteLine("==============================================");
 Console.WriteLine("爆发技和被动将用敏捷角色参考\r\n" + a.GetInfo());
 Console.WriteLine("战技用力量角色参考\r\n" + b.GetInfo());
 Console.WriteLine("魔法用智力角色参考\r\n" + c.GetInfo());
+
+// 角色自有技能
+foreach (Character cc in FunGameService.Characters)
+{
+    Character cc2 = cc.Copy();
+    FunGameService.AddCharacterSkills(cc2, 1, 6 ,6);
+    foreach (Skill s in cc2.Skills)
+    {
+        Console.WriteLine(GetInfo(s));
+    }
+}
+
 // 爆发技用敏捷角色参考
-foreach (Skill s in FunGameService.SuperSkills.Union(FunGameService.CommonSuperSkills))
+foreach (Skill s in FunGameService.CommonSuperSkills)
 {
     s.Level = 6;
     s.AddSkillToCharacter(a);
-    Console.WriteLine(s.GetInfo());
+    Console.WriteLine(GetInfo(s));
 }
 // 战技用力量角色参考
 foreach (Skill s in FunGameService.Skills)
 {
     s.Level = 6;
     s.AddSkillToCharacter(b);
-    Console.WriteLine(s.GetInfo());
+    Console.WriteLine(GetInfo(s));
 }
 // 被动用敏捷角色参考
-foreach (Skill s in FunGameService.PassiveSkills.Union(FunGameService.CommonPassiveSkills))
+foreach (Skill s in FunGameService.CommonPassiveSkills)
 {
     s.Level = 1;
     s.AddSkillToCharacter(a);
-    Console.WriteLine(s.GetInfo());
+    Console.WriteLine(GetInfo(s));
 }
 // 魔法用智力角色参考
 foreach (Skill s in FunGameService.Magics)
 {
     s.Level = 8;
     s.AddSkillToCharacter(c);
-    Console.WriteLine(s.GetInfo());
+    Console.WriteLine(GetInfo(s));
+}
+Console.WriteLine("==============================================");
+Console.WriteLine("============== [ 地区 ] =============");
+foreach (OshimaRegion r in FunGameService.Regions)
+{
+    Console.WriteLine(r.ToString());
 }
 Console.WriteLine("==============================================");
 
@@ -118,4 +138,14 @@ while (true)
     {
         Console.WriteLine(e);
     }
+}
+
+string GetInfo(Skill skill, bool showOriginal = false, bool showCD = true, bool showHardness = true)
+{
+    StringBuilder builder = new();
+
+    string type = skill.IsSuperSkill ? "【爆发技】" : (skill.IsMagic ? "【魔法】" : (skill.IsActive ? "【主动】" : "【被动】"));
+    builder.AppendLine(type + skill.Name);
+    builder.AppendLine("技能描述：" + (skill.Level == 0 && skill.GeneralDescription.Trim() != "" ? skill.GeneralDescription : skill.Description));
+    return builder.ToString();
 }

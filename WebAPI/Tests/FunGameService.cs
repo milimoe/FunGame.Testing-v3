@@ -5,6 +5,7 @@ using FunGame.Core.Model.PrefabricatedEntity;
 using Milimoe.FunGameTesting.OshimaGameModules.Characters;
 using Milimoe.FunGameTesting.OshimaGameModules.Effects.OpenEffects;
 using Milimoe.FunGameTesting.OshimaGameModules.Items;
+using Milimoe.FunGameTesting.OshimaGameModules.Regions;
 using Milimoe.FunGameTesting.OshimaGameModules.Skills;
 using Milimoe.FunGameTesting.Others;
 
@@ -24,6 +25,7 @@ namespace Milimoe.FunGameTesting.Tests
         public static List<Skill> ItemSkills { get; } = [];
         public static List<Item> AllItems { get; } = [];
         public static List<Skill> AllSkills { get; } = [];
+        public static List<OshimaRegion> Regions { get; } = [];
 
         public static void InitFunGame()
         {
@@ -120,6 +122,22 @@ namespace Milimoe.FunGameTesting.Tests
             AllSkills.AddRange(ItemSkills);
             AllSkills.AddRange(SuperSkills);
             AllSkills.AddRange(CommonSuperSkills);
+
+            Regions.AddRange([
+                new 铎京城(),
+                new 银辉城(),
+                new 瑟兰薇歌林海(),
+                new 永燃坩埚(),
+                new 永霜裂痕(),
+                new 齿轮坟场(),
+                new 千瞳镜湖(),
+                new 时之荒漠(),
+                new 谵妄海市(),
+                new 腐萤沼渊(),
+                new 双生月崖(),
+                new 棱镜骨桥(),
+                new 泰坦遗迹()
+            ]);
         }
 
         public static void Reload()
@@ -135,6 +153,7 @@ namespace Milimoe.FunGameTesting.Tests
             AllItems.Clear();
             ItemSkills.Clear();
             AllSkills.Clear();
+            Regions.Clear();
             InitFunGame();
         }
 
