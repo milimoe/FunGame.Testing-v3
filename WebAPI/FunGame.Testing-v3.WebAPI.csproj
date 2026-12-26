@@ -9,7 +9,7 @@
 
   <ItemGroup>
     <ProjectReference Include="..\..\FunGame.Core\src\FunGame.Core.csproj" />
-    <ProjectReference Include="..\OshimaGameModules\OshimaGameModules.csproj" />
+    <ProjectReference Include="..\..\OshimaGameModule-v3\OshimaGameModules-v3.csproj" />
   </ItemGroup>
 
   <ItemGroup>

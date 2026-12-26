@@ -4,7 +4,7 @@ using System.Linq;
 using FunGame.Core.Api;
 using FunGame.Core.Entity;
 using FunGame.Core.Interface.Base;
-using Milimoe.FunGameTesting.OshimaGameModules.BlessingCards;
+using Milimoe.OshimaGameModules.BlessingCards;
 
 namespace Milimoe.FunGameTesting.Tests
 {

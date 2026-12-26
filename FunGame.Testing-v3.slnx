@@ -2,9 +2,7 @@
   <Folder Name="/WebAPI/">
     <Project Path="WebAPI/FunGame.Testing-v3.WebAPI.csproj" />
   </Folder>
-  <Folder Name="/OshimaGameModules/">
-    <Project Path="OshimaGameModules/OshimaGameModules.csproj" />
-  </Folder>
   <Project Path="../FunGame.Core/src/FunGame.Core.csproj" />
+  <Project Path="../OshimaGameModule-v3/OshimaGameModules-v3.csproj" />
   <Project Path="MinGameTestConsole/MinGameTestConsole.csproj" Id="d990af97-5d27-42be-9752-547d533b136f" />
 </Solution>

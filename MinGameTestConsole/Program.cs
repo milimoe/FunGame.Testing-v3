@@ -1,9 +1,10 @@
 ﻿using System.Text;
 using FunGame.Core.Entity;
-using Milimoe.FunGameTesting.OshimaGameModules;
-using Milimoe.FunGameTesting.OshimaGameModules.Characters;
-using Milimoe.FunGameTesting.OshimaGameModules.Regions;
+using Milimoe.OshimaGameModules.Characters;
+using Milimoe.OshimaGameModules.Regions;
 using Milimoe.FunGameTesting.Tests;
+using FunGame.Testing.WebAPI.OshimaGameModules.Modules;
+using FunGame.Core.Library.Common;
 
 CharacterModule characterModule = new();
 characterModule.Load();
@@ -110,6 +111,10 @@ while (true)
         Console.WriteLine("Invalid seed.");
         continue;
     }
+    else
+    {
+        seed = Random.Shared.Next(0, int.MaxValue);
+    }
 
     try
     {
@@ -140,7 +145,7 @@ while (true)
     }
 }
 
-string GetInfo(Skill skill, bool showOriginal = false, bool showCD = true, bool showHardness = true)
+static string GetInfo(Skill skill, bool showOriginal = false, bool showCD = true, bool showHardness = true)
 {
     StringBuilder builder = new();
 

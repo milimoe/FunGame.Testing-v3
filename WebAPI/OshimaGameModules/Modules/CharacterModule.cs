@@ -1,10 +1,10 @@
 ﻿using FunGame.Core.Api;
 using FunGame.Core.Entity;
-using Milimoe.FunGameTesting.OshimaGameModules.Characters;
+using Milimoe.OshimaGameModules.Characters;
 using Milimoe.FunGameTesting.Others;
 using CM = FunGame.Core.Library.Module.CharacterModule;
 
-namespace Milimoe.FunGameTesting.OshimaGameModules
+namespace FunGame.Testing.WebAPI.OshimaGameModules.Modules
 {
     public class CharacterModule : CM
     {

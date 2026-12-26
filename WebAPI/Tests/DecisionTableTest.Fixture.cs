@@ -5,7 +5,7 @@ using FunGame.Core.Library.Constant;
 using FunGame.Core.Model.DecisionTable;
 using FunGame.Core.Model.Framework;
 using FunGame.Core.Model.Queue;
-using Milimoe.FunGameTesting.OshimaGameModules.Characters;
+using Milimoe.OshimaGameModules.Characters;
 
 namespace Milimoe.FunGameTesting.Tests;
 

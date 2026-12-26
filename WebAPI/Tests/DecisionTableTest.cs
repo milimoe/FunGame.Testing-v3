@@ -4,8 +4,8 @@ using FunGame.Core.Library.Constant;
 using FunGame.Core.Model.DecisionTable;
 using FunGame.Core.Model.EffectContext;
 using FunGame.Core.Model.Framework;
-using Milimoe.FunGameTesting.OshimaGameModules.Items;
-using Milimoe.FunGameTesting.OshimaGameModules.Skills;
+using Milimoe.OshimaGameModules.Items;
+using Milimoe.OshimaGameModules.Skills;
 
 namespace Milimoe.FunGameTesting.Tests;
 

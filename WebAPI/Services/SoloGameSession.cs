@@ -6,7 +6,7 @@ using FunGame.Core.Library.Constant;
 using FunGame.Core.Model.EffectContext;
 using FunGame.Core.Model.Framework;
 using FunGame.Core.Model.Queue;
-using Milimoe.FunGameTesting.OshimaGameModules.Effects.OpenEffects;
+using Milimoe.OshimaGameModules.Effects.OpenEffects;
 using Milimoe.FunGameTesting.Others;
 using Milimoe.FunGameTesting.Tests;
 

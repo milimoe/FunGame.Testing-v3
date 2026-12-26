@@ -6,7 +6,7 @@ using FunGame.Core.Api;
 using FunGame.Core.Entity;
 using FunGame.Core.Model.Framework;
 using FunGame.Core.Model.Queue;
-using Milimoe.FunGameTesting.OshimaGameModules.Skills;
+using Milimoe.OshimaGameModules.Skills;
 
 namespace Milimoe.FunGameTesting.Tests
 {

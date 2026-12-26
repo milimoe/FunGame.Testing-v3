@@ -4,7 +4,7 @@ using FunGame.Core.Entity;
 using FunGame.Core.Model;
 using FunGame.Core.Model.DecisionTable;
 using FunGame.Core.Model.Framework;
-using Milimoe.FunGameTesting.OshimaGameModules.Skills;
+using Milimoe.OshimaGameModules.Skills;
 
 namespace Milimoe.FunGameTesting.Tests;
 

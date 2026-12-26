@@ -4,11 +4,11 @@ using FunGame.Core.Library.Constant;
 using FunGame.Core.Model.EffectContext;
 using FunGame.Core.Model.Framework;
 using FunGame.Core.Model.Queue;
-using Milimoe.FunGameTesting.OshimaGameModules;
-using Milimoe.FunGameTesting.OshimaGameModules.Characters;
-using Milimoe.FunGameTesting.OshimaGameModules.Effects.OpenEffects;
-using Milimoe.FunGameTesting.OshimaGameModules.Effects.PassiveEffects;
-using Milimoe.FunGameTesting.OshimaGameModules.Skills;
+using Milimoe.OshimaGameModules;
+using Milimoe.OshimaGameModules.Characters;
+using Milimoe.OshimaGameModules.Effects.OpenEffects;
+using Milimoe.OshimaGameModules.Effects.PassiveEffects;
+using Milimoe.OshimaGameModules.Skills;
 
 namespace Milimoe.FunGameTesting.Tests
 {

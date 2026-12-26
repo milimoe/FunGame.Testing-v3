@@ -1,10 +1,10 @@
 ﻿using FunGame.Core.Api;
 using FunGame.Core.Entity;
-using Milimoe.FunGameTesting.OshimaGameModules.Items;
+using Milimoe.OshimaGameModules.Items;
 using Milimoe.FunGameTesting.Others;
 using IM = FunGame.Core.Library.Module.ItemModule;
 
-namespace Milimoe.FunGameTesting.OshimaGameModules
+namespace FunGame.Testing.WebAPI.OshimaGameModules.Modules
 {
     public class ItemModule : IM
     {

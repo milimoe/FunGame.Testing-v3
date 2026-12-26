@@ -4,8 +4,8 @@ using FunGame.Core.Model.ClassPlan;
 using FunGame.Core.Model;
 using FunGame.Core.Model.Framework;
 using FunGame.Core.Model.Queue;
-using Milimoe.FunGameTesting.OshimaGameModules.Characters;
-using Milimoe.FunGameTesting.OshimaGameModules.Classes;
+using Milimoe.OshimaGameModules.Characters;
+using Milimoe.OshimaGameModules.Classes;
 
 namespace Milimoe.FunGameTesting.Tests
 {

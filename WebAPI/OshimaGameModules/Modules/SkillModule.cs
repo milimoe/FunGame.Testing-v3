@@ -1,16 +1,16 @@
 ﻿using FunGame.Core.Api;
 using FunGame.Core.Entity;
 using FunGame.Core.Library.Constant;
-using Milimoe.FunGameTesting.OshimaGameModules.BlessingCards;
-using Milimoe.FunGameTesting.OshimaGameModules.BlessingCards.Cards;
-using Milimoe.FunGameTesting.OshimaGameModules.Effects.ItemEffects;
-using Milimoe.FunGameTesting.OshimaGameModules.Effects.OpenEffects;
-using Milimoe.FunGameTesting.OshimaGameModules.Items;
-using Milimoe.FunGameTesting.OshimaGameModules.Skills;
+using Milimoe.OshimaGameModules.BlessingCards;
+using Milimoe.OshimaGameModules.BlessingCards.Cards;
+using Milimoe.OshimaGameModules.Effects.ItemEffects;
+using Milimoe.OshimaGameModules.Effects.OpenEffects;
+using Milimoe.OshimaGameModules.Items;
+using Milimoe.OshimaGameModules.Skills;
 using Milimoe.FunGameTesting.Others;
 using SM = FunGame.Core.Library.Module.SkillModule;
 
-namespace Milimoe.FunGameTesting.OshimaGameModules
+namespace FunGame.Testing.WebAPI.OshimaGameModules.Modules
 {
     public class SkillModule : SM
     {

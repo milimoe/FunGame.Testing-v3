@@ -8,9 +8,9 @@ using FunGame.Core.Library.Constant;
 using FunGame.Core.Model.EffectContext;
 using FunGame.Core.Model.Framework;
 using FunGame.Core.Model.Queue;
-using Milimoe.FunGameTesting.OshimaGameModules.BlessingCards;
-using Milimoe.FunGameTesting.OshimaGameModules.Effects.OpenEffects;
-using Milimoe.FunGameTesting.OshimaGameModules.Skills;
+using Milimoe.OshimaGameModules.BlessingCards;
+using Milimoe.OshimaGameModules.Effects.OpenEffects;
+using Milimoe.OshimaGameModules.Skills;
 using Milimoe.FunGameTesting.Others;
 
 namespace Milimoe.FunGameTesting.Tests
