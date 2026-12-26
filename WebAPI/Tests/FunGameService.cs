@@ -2,12 +2,13 @@
 using FunGame.Core.Entity;
 using FunGame.Core.Library.Constant;
 using FunGame.Core.Model.PrefabricatedEntity;
+using Milimoe.FunGameTesting.Others;
 using Milimoe.OshimaGameModules.Characters;
 using Milimoe.OshimaGameModules.Effects.OpenEffects;
 using Milimoe.OshimaGameModules.Items;
+using Milimoe.OshimaGameModules.Others;
 using Milimoe.OshimaGameModules.Regions;
 using Milimoe.OshimaGameModules.Skills;
-using Milimoe.FunGameTesting.Others;
 
 namespace Milimoe.FunGameTesting.Tests
 {
