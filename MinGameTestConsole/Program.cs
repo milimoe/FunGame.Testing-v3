@@ -4,7 +4,24 @@ using Milimoe.OshimaGameModules.Characters;
 using Milimoe.OshimaGameModules.Regions;
 using Milimoe.FunGameTesting.Tests;
 using FunGame.Testing.WebAPI.OshimaGameModules.Modules;
-using FunGame.Core.Library.Common;
+using Milimoe.FunGameTesting.Others;
+
+OshimaGameModuleConstant.TRPGNumericMode = true;
+if (OshimaGameModuleConstant.TRPGNumericMode)
+{
+    TrpgSkillModule trpgSkillModule = new();
+    trpgSkillModule.Load();
+    TrpgItemModule trpgItemModule = new();
+    trpgItemModule.Load();
+    NormalAttackMiniSimulation.Run(
+    [
+        "--mini-levels=12",
+        "--mini-na=8",
+        "--mini-verbose"
+    ]);
+    Console.ReadKey();
+    return;
+}
 
 CharacterModule characterModule = new();
 characterModule.Load();

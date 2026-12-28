@@ -8,21 +8,48 @@ using FunGame.Testing.WebAPI.Services;
 using Microsoft.AspNetCore.HttpOverrides;
 using Microsoft.Extensions.FileProviders;
 using Milimoe.OshimaGameModules.Classes;
+using Milimoe.OshimaGameModules.Balance;
 using Milimoe.FunGameTesting.Tests;
+using Milimoe.FunGameTesting.Others;
 using FunGame.Testing.WebAPI.OshimaGameModules.Modules;
 
+// 数值档切换（调试开关）：--trpg 参数或环境变量 OSHIMA_TRPG=1 启用 TRPG 数值档；--test-mini 默认启用 TRPG 档
+OshimaGameModuleConstant.TRPGNumericMode = args.Contains("--trpg")
+    || args.Contains("--test-mini")
+    || Environment.GetEnvironmentVariable("OSHIMA_TRPG") == "1";
+
+// TRPG 档：加载期单点装配全局平衡常数（必须早于模块 Load / 工厂注册 / 内容构造）
+if (OshimaGameModuleConstant.TRPGNumericMode)
+{
+    OshimaBalanceProfiles.Apply(OshimaBalanceProfiles.Trpg);
+}
+
 // ============ 初始化游戏模块（与 Testing-v3 的 Program.cs Main 一致，进程内直接调用模拟类） ============
+// 角色模组两档共用（默认不加载任何 JSON）
 CharacterModule characterModule = new();
 characterModule.Load();
-SkillModule skillModule = new();
-skillModule.Load();
-ItemModule itemModule = new();
-itemModule.Load();
-FunGameService.InitFunGame();
-// 注册职业内容（职业 / 流派 / 转换战斗天赋战技），供职业规划与存档重建使用
-OshimaClasses.RegisterAll();
-// 筽祀牻世界观职业：3 职业 × 2 流派（铎京导械师 / META🐴熵噬者 / 深海同盟深潮行者）
-OshimaWorldClasses.RegisterAll();
+
+if (OshimaGameModuleConstant.TRPGNumericMode)
+{
+    // TRPG 专属内容模组：独立于 Oshima 的 SkillModule / ItemModule，只注册已适配内容并读取 TRPG 自己的 JSON
+    TrpgSkillModule trpgSkillModule = new();
+    trpgSkillModule.Load();
+    TrpgItemModule trpgItemModule = new();
+    trpgItemModule.Load();
+    // TRPG 技能 / 物品 / 职业尚未适配：暂不加载 Oshima 的 FunGameService 数据集与职业定义
+}
+else
+{
+    SkillModule skillModule = new();
+    skillModule.Load();
+    ItemModule itemModule = new();
+    itemModule.Load();
+    FunGameService.InitFunGame();
+    // 注册职业内容（职业 / 流派 / 转换战斗天赋战技），供职业规划与存档重建使用
+    OshimaClasses.RegisterAll();
+    // 筽祀牻世界观职业：3 职业 × 2 流派（铎京导械师 / META🐴熵噬者 / 深海同盟深潮行者）
+    OshimaWorldClasses.RegisterAll();
+}
 
 // 完整模组协同行动集成测试：不启动 HTTP 服务，不写战斗存档。
 if (args.Contains("--test-chain-action"))
@@ -35,6 +62,13 @@ if (args.Contains("--test-decision-table"))
 {
     string? filter = args.FirstOrDefault(a => a.StartsWith("--decision-filter=", StringComparison.Ordinal))?.Split('=', 2)[1];
     Environment.ExitCode = DecisionTableTest.RunAllTests(filter);
+    return;
+}
+
+// 只含普通攻击的最小模拟器（验证平衡常数 / 角色面板，技能与物品未适配前使用）
+if (args.Contains("--test-mini"))
+{
+    Environment.ExitCode = NormalAttackMiniSimulation.Run(args);
     return;
 }
 
