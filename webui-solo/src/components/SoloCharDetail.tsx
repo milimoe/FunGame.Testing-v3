@@ -162,6 +162,15 @@ export default function SoloCharDetail({ character: c, isPlayer, isCurrentActor,
               <StatRow label="MP" value={c.mp} max={c.maxMP} color={c.maxMP > 0 ? '#2563eb' : '#cbd5e1'} track="rgba(37,99,235,0.12)" />
               <StatRow label="EP" value={c.ep} max={c.maxEP} color="#b8862e" track="rgba(184,134,46,0.15)" />
             </div>
+            {/* 随时间流逝的回复速率（HP / MP / EP 各一条） */}
+            <div className="grid grid-cols-3 gap-1">
+              {([['生命回复', c.hr], ['魔法回复', c.mr], ['能量回复', c.er]] as const).map(([label, value]) => (
+                <div key={label} className="rounded-lg border border-ink-800/10 bg-parchment-100/60 px-1.5 py-0.5 text-center">
+                  <div className="text-[9px] text-ink-400">{label}</div>
+                  <div className="font-mono text-[10.5px] text-ink-700">{fmt(value)}/s</div>
+                </div>
+              ))}
+            </div>
           </div>
         </div>
 

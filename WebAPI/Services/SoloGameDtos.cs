@@ -72,6 +72,10 @@ public sealed record CharacterDto(
     public string StateName { get; init; } = "";
     public int AttackRange { get; init; }
     public bool AttackAnywhere { get; init; }
+    // 生命/魔法/能量回复速率（随时间流逝回复，供详情面板展示）
+    public double HR { get; init; }
+    public double MR { get; init; }
+    public double ER { get; init; }
 }
 
 /// <summary>行动顺序表条目</summary>
@@ -335,7 +339,10 @@ public static class SoloGameMapper
         {
             StateName = ToStateName(c.CharacterState),
             AttackRange = c.NormalAttack.AttackRange,
-            AttackAnywhere = c.NormalAttack.AttackAnywhere
+            AttackAnywhere = c.NormalAttack.AttackAnywhere,
+            HR = c.HR,
+            MR = c.MR,
+            ER = c.ER
         };
     }
 

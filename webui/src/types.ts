@@ -165,8 +165,11 @@ export interface CharacterStateSnapshot {
   MP: number
   MaxMP: number
   EP: number
+  // 生命/魔法/能量回复速率（随时间流逝回复，用于状态推算）
   HR: number
   MR: number
+  // 能量回复速率（#219 新增；旧档无此字段）
+  ER?: number
   // 角色全部属性（属性名 -> 展示值，与 Character.GetInfo() 中出现的属性一致）
   Attributes: Record<string, string>
   Equipments: Record<string, number>

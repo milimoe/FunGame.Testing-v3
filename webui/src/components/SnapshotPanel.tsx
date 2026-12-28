@@ -207,9 +207,13 @@ function SnapshotDetail({ snapshot, allSnapshots, onBack }: {
     return charNames.get(guid) ?? ''
   }
   const attributeEntries = useMemo(() => Object.entries(snapshot.Attributes ?? {}), [snapshot.Attributes])
-  // 单行展示的关键属性
+  // 单行展示的关键属性（固定减伤紧跟对应抗性，与 Core GetInfo 顺序一致）
   const singleKeys = useMemo(
-    () => new Set(['生命值', '魔法值', '攻击力', '物理护甲', '魔法抗性', '行动速度', '核心属性', '力量', '敏捷', '智力']),
+    () =>
+      new Set([
+        '生命值', '魔法值', '攻击力', '物理护甲', '固定物理减伤', '魔法抗性', '固定魔法减伤',
+        '行动速度', '核心属性', '力量', '敏捷', '智力',
+      ]),
     [],
   )
   const singleEntries = attributeEntries.filter(([k]) => singleKeys.has(k))
@@ -240,6 +244,21 @@ function SnapshotDetail({ snapshot, allSnapshots, onBack }: {
               <ValueBar label="生命 HP" value={snapshot.HP} max={snapshot.MaxHP} color="#f87171" digits={2} />
               <ValueBar label="魔法 MP" value={snapshot.MP} max={snapshot.MaxMP} color="#60a5fa" digits={2} />
               <ValueBar label="能量 EP" value={snapshot.EP} max={200} color="#fbbf24" digits={2} />
+            </div>
+            {/* 随时间流逝的回复速率（状态推算依据）；旧档无 ER，按 0 处理 */}
+            <div className="grid grid-cols-3 gap-2 border-t border-rose-100 pt-3 text-xs" style={{ marginTop: '10px' }}>
+              <div className="flex justify-between">
+                <span className="text-slate-400">生命回复 HR</span>
+                <span className="tabular-nums text-slate-600">{fmt(snapshot.HR ?? 0, 2)}/s</span>
+              </div>
+              <div className="flex justify-between">
+                <span className="text-slate-400">魔法回复 MR</span>
+                <span className="tabular-nums text-slate-600">{fmt(snapshot.MR ?? 0, 2)}/s</span>
+              </div>
+              <div className="flex justify-between">
+                <span className="text-slate-400">能量回复 ER</span>
+                <span className="tabular-nums text-slate-600">{fmt(snapshot.ER ?? 0, 2)}/s</span>
+              </div>
             </div>
             <div className="border-t border-rose-100" style={{ marginTop: '10px', marginBottom: '5px'}} />
             <div>

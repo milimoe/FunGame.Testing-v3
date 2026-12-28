@@ -146,6 +146,12 @@ export interface SoloCharacterDto {
   maxMP: number
   ep: number
   maxEP: number
+  /** 生命回复速率（随时间流逝） */
+  hr: number
+  /** 魔法回复速率（随时间流逝） */
+  mr: number
+  /** 能量回复速率（随时间流逝） */
+  er: number
   mov: number
   /** 攻击距离（格） */
   atr: number
