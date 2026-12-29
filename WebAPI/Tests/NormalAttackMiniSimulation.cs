@@ -86,7 +86,7 @@ namespace Milimoe.FunGameTesting.Tests
                 c.Level = level;
                 c.NormalAttack.Level = naLevel;
                 c.Recovery();
-                Console.WriteLine($"  {c}（{(team1.Contains(c) ? "T1" : "T2")}） HP={c.MaxHP:0.##} MP={c.MaxMP:0.##} ATK={c.ATK:0.##} DEF={c.DEF:0.##} PDR={c.PDR:P1} SPD={c.SPD:0.##} AC={c.ActionCoefficient:0.###} 普攻硬直={c.NormalAttack.RealHardnessTime:0.##}");
+                Console.WriteLine($"  {c}（{(team1.Contains(c) ? "T1" : "T2")}） HP={I(c.MaxHP)} MP={I(c.MaxMP)} ATK={I(c.ATK)} 物减={I(c.FPDR)} 魔减={I(c.FMDR)} SPD={I(c.SPD)} 行动系数={I(c.ActionCoefficient * 100)}% 普攻硬直={I(c.NormalAttack.RealHardnessTime)}");
             }
 
             TeamGamingQueue queue = new(characters, text => { if (verbose) Console.WriteLine(text); }, seed: seed)
@@ -146,11 +146,11 @@ namespace Milimoe.FunGameTesting.Tests
                     {
                         attacks++;
                         string detail = action.Damages.Count > 0
-                            ? string.Join("，", action.Damages.Select(kv => $"{kv.Key} 受到 {kv.Value:0.##}（剩余 HP {kv.Key.HP:0.##}/{kv.Key.MaxHP:0.##}）"))
+                            ? string.Join("，", action.Damages.Select(kv => $"{kv.Key} 受到 {I(kv.Value)}（剩余 HP {I(kv.Key.HP)}/{I(kv.Key.MaxHP)}）"))
                             : action.Targets.Count > 0
                                 ? $"{string.Join(" / ", action.Targets)} 未造成伤害（闪避或未命中）"
                                 : "未造成伤害";
-                        Console.WriteLine($"  R{queue.LastRound.Round} t={queue.TotalTime:0.##} {action.Actor} 普攻：{detail}");
+                        Console.WriteLine($"  R{queue.LastRound.Round} t={I(queue.TotalTime)} {action.Actor} 普攻：{detail}");
                     }
                     else if (action.ActionType != CharacterActionType.EndTurn && action.ActionType != CharacterActionType.None)
                     {
@@ -166,7 +166,7 @@ namespace Milimoe.FunGameTesting.Tests
                 }
             }
 
-            Console.WriteLine($"--- 结束：{turns} 个行动回合 / 时间 {queue.TotalTime:0.##} / 普攻 {attacks} 次 / 游戏结束={queue.GameOver} ---");
+            Console.WriteLine($"--- 结束：{turns} 个行动回合 / 时间 {I(queue.TotalTime)} / 普攻 {attacks} 次 / 游戏结束={queue.GameOver} ---");
             string winners = string.Join(" / ", queue.Teams.Values.Where(t => t.IsWinner).Select(t => t.Name));
             if (winners != "")
             {
@@ -175,7 +175,7 @@ namespace Milimoe.FunGameTesting.Tests
             foreach (Character c in characters)
             {
                 queue.CharacterStatistics.TryGetValue(c, out CharacterStatistics? stats);
-                Console.WriteLine($"  {c}（{(team1.Contains(c) ? "T1" : "T2")}） 最终 HP={c.HP:0.##}/{c.MaxHP:0.##}  造成伤害={(stats?.TotalDamage ?? 0):0.##}  承受伤害={(stats?.TotalTakenDamage ?? 0):0.##}  击杀={stats?.Kills ?? 0}  死亡={stats?.Deaths ?? 0}  行动回合={stats?.ActionTurn ?? 0}");
+                Console.WriteLine($"  {c}（{(team1.Contains(c) ? "T1" : "T2")}） 最终 HP={I(c.HP)}/{I(c.MaxHP)}  造成伤害={I(stats?.TotalDamage ?? 0)}  承受伤害={I(stats?.TotalTakenDamage ?? 0)}  击杀={stats?.Kills ?? 0}  死亡={stats?.Deaths ?? 0}  行动回合={stats?.ActionTurn ?? 0}");
             }
 
             bool ok = onlyNormalAttack && attacks > 0 && queue.GameOver;
@@ -193,6 +193,14 @@ namespace Milimoe.FunGameTesting.Tests
             }
             Console.WriteLine(ok ? "  [通过] 全部行动均为普通攻击并正常结束" : "  [失败] 模拟未通过");
             return ok;
+        }
+
+        /// <summary>
+        /// 显示值必须为整数（不管底层实际值，四舍五入显示）。
+        /// </summary>
+        private static string I(double value)
+        {
+            return Math.Round(value, MidpointRounding.AwayFromZero).ToString("0", CultureInfo.InvariantCulture);
         }
 
         private static string? OptionalArg(string[] args, string prefix)
