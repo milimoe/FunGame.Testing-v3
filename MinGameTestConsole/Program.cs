@@ -6,22 +6,23 @@ using Milimoe.FunGameTesting.Tests;
 using FunGame.Testing.WebAPI.OshimaGameModules.Modules;
 using Milimoe.FunGameTesting.Others;
 
-OshimaGameModuleConstant.TRPGNumericMode = true;
-if (OshimaGameModuleConstant.TRPGNumericMode)
-{
-    TrpgSkillModule trpgSkillModule = new();
-    trpgSkillModule.Load();
-    TrpgItemModule trpgItemModule = new();
-    trpgItemModule.Load();
-    NormalAttackMiniSimulation.Run(
-    [
-        "--mini-levels=12",
-        "--mini-na=8",
-        "--mini-verbose"
-    ]);
-    Console.ReadKey();
-    return;
-}
+// TRPG 测试用
+//OshimaGameModuleConstant.TRPGNumericMode = true;
+//if (OshimaGameModuleConstant.TRPGNumericMode)
+//{
+//    TrpgSkillModule trpgSkillModule = new();
+//    trpgSkillModule.Load();
+//    TrpgItemModule trpgItemModule = new();
+//    trpgItemModule.Load();
+//    NormalAttackMiniSimulation.Run(
+//    [
+//        "--mini-levels=12",
+//        "--mini-na=8",
+//        "--mini-verbose"
+//    ]);
+//    Console.ReadKey();
+//    return;
+//}
 
 CharacterModule characterModule = new();
 characterModule.Load();
@@ -118,19 +119,19 @@ while (true)
 {
     int seed = 0;
     Console.WriteLine("Input a seed to start a simulation (empty for random) or 'quit' to exit:");
-    string input = await Console.In.ReadLineAsync() ?? "";
+    string input = (await Console.In.ReadLineAsync() ?? "").Trim();
     if (input == "quit")
     {
         break;
     }
-    if (input != "" && !int.TryParse(input, out seed))
+    if (input == "")
+    {
+        seed = Random.Shared.Next(0, int.MaxValue);
+    }
+    else if (input != "" && !int.TryParse(input, out seed))
     {
         Console.WriteLine("Invalid seed.");
         continue;
-    }
-    else
-    {
-        seed = Random.Shared.Next(0, int.MaxValue);
     }
 
     try
